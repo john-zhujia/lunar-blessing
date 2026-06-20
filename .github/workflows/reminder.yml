@@ -20,6 +20,15 @@ on:
     # 每天 UTC 00:00 → 北京时间 08:00
     - cron: '0 0 * * *'
   workflow_dispatch:  # 允许手动触发
+    inputs:
+      mode:
+        description: '运行模式'
+        required: true
+        type: choice
+        default: 'test'
+        options:
+          - test   # 强制生成祝福并推送（测试）
+          - normal # 仅在节日当天推送
 
 jobs:
   reminder:
@@ -38,7 +47,12 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: 运行提醒脚本
-        run: python lunar_reminder.py
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.mode }}" = "test" ]; then
+            python lunar_reminder.py --test
+          else
+            python lunar_reminder.py
+          fi
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
