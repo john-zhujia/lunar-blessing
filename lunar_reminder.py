@@ -410,6 +410,24 @@ def send_notification(
             print(f"\n📢 {title}\n{'─' * 40}\n{body}\n{'─' * 40}\n")
             return False
 
+    elif method == "wechat" and uri:
+        try:
+            resp = requests.post(
+                "http://www.pushplus.plus/send",
+                json={"token": uri.strip(), "title": title, "content": body},
+                timeout=15,
+            )
+            data = resp.json()
+            if data.get("code") == 200:
+                print("[微信] 推送成功")
+                return True
+            else:
+                print("[微信] 推送失败: " + str(data.get("msg", "未知")))
+                return False
+        except Exception as e:
+            print("[微信] 推送异常: " + str(e))
+            return False
+
     elif method == "bark" and uri:
         try:
             requests.get(
