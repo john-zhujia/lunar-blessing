@@ -1,0 +1,45 @@
+# ============================================================
+# 农历节日祝福提醒 - GitHub Actions 定时任务
+# ============================================================
+# 每天 UTC 0:00（北京时间 8:00）自动运行。
+# 也可以在 Actions 页面手动触发。
+#
+# 部署步骤:
+#   1. 将 lunar_blessing 目录上传到 GitHub 仓库
+#   2. 在 Settings → Secrets and variables → Actions 添加:
+#      - DEEPSEEK_API_KEY: 你的 DeepSeek API Key
+#      - PUSHPLUS_TOKEN:   你的 PushPlus Token
+#      - (可选) BLESSING_RECIPIENT: 祝福对象，默认"爸妈"
+#   3. 等待下一次定时触发，或手动运行测试
+# ============================================================
+
+name: 农历节日祝福提醒
+
+on:
+  schedule:
+    # 每天 UTC 00:00 → 北京时间 08:00
+    - cron: '0 0 * * *'
+  workflow_dispatch:  # 允许手动触发
+
+jobs:
+  reminder:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 安装依赖
+        run: pip install -r requirements.txt
+
+      - name: 运行提醒脚本
+        run: python lunar_reminder.py
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+          BLESSING_RECIPIENT: ${{ secrets.BLESSING_RECIPIENT || '爸妈' }}

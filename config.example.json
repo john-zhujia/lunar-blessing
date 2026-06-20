@@ -1,0 +1,19 @@
+{
+  "deepseek_api_key": "sk-请在此填写你的APIKey",
+  "blessing_recipient": "爸妈",
+  "advance_days": 0,
+  "notification_method": "console",
+  "notification_uri": "",
+  "lunar_festivals": [
+    {"name": "春节", "month": 1, "day": 1},
+    {"name": "元宵节", "month": 1, "day": 15},
+    {"name": "端午节", "month": 5, "day": 5},
+    {"name": "中秋节", "month": 8, "day": 15},
+    {"name": "重阳节", "month": 9, "day": 9},
+    {"name": "腊八节", "month": 12, "day": 8},
+    {"name": "小年", "month": 12, "day": 23}
+  ],
+  "solar_festivals": ["元旦", "冬至", "清明", "母亲节", "父亲节"],
+  "blessing_max_chars": 36,
+  "extra_prompt": ""
+}

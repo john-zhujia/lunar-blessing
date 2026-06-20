@@ -1,0 +1,5 @@
+# 不要上传含 API Key 的配置文件到 GitHub
+config.json
+__pycache__/
+*.pyc
+.DS_Store
