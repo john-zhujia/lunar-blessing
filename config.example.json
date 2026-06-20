@@ -13,7 +13,7 @@
     {"name": "腊八节", "month": 12, "day": 8},
     {"name": "小年", "month": 12, "day": 23}
   ],
-  "solar_festivals": ["元旦", "冬至", "清明", "母亲节", "父亲节"],
+  "solar_festivals": ["元旦", "冬至", "清明", "母亲节", "父亲节", "感恩节"],
   "blessing_max_chars": 36,
   "extra_prompt": ""
 }

@@ -83,10 +83,12 @@ DEFAULT_LUNAR_FESTIVALS = [
 
 # 默认公历节日列表
 DEFAULT_SOLAR_FESTIVALS = [
+    "元旦",
     "冬至",
     "清明",
     "母亲节",
     "父亲节",
+    "感恩节",
 ]
 
 # API 调用失败时的备用祝福语模板
@@ -269,6 +271,10 @@ def check_solar_festival(
     if "父亲节" in enabled:
         if solar_date == get_nth_weekday_of_month(year, 6, 6, 3):  # 6月第三个周日
             return "父亲节"
+
+    if "感恩节" in enabled:
+        if solar_date == get_nth_weekday_of_month(year, 11, 3, 4):  # 11月第四个周四
+            return "感恩节"
 
     return None
 
@@ -498,6 +504,10 @@ def list_festivals(config: dict, year: int = None):
     if "父亲节" in config["solar_festivals"]:
         events.append(
             (get_nth_weekday_of_month(year, 6, 6, 3), "父亲节", "公历")
+        )
+    if "感恩节" in config["solar_festivals"]:
+        events.append(
+            (get_nth_weekday_of_month(year, 11, 3, 4), "感恩节", "公历")
         )
 
     events.sort()
