@@ -1,6 +1,7 @@
-# 农历节日祝福提醒系统
+# 农历节日祝福提醒系统 (Lunar Blessing)
 
-> 让你再也不会因为忘记节日祝福而被爸妈骂 🙏
+> 让你再也不会因为忘记节日祝福而被爸妈骂 🙏  
+> Automated Chinese lunar & solar festival blessing generator and reminder powered by DeepSeek AI, supporting GitHub Actions, WeChat (PushPlus), Termux, Bark, and ntfy.
 
 每天自动检查今天是否是农历传统节日（春节、元宵、端午、七夕、中秋、重阳等），
 如果是，自动调用 **DeepSeek API** 生成一句温馨的祝福语（36字以内），并推送手机通知。
@@ -9,10 +10,10 @@
 
 ## 功能
 
-- 📅 **农历节日自动识别** — 春节、元宵、端午、中秋、重阳、腊八、小年、除夕
-- 🌞 **公历节日支持** — 元旦、冬至、清明、母亲节、父亲节
+- 📅 **农历节日自动识别** — 春节、元宵、端午、七夕、中秋、重阳、腊八、小年、除夕
+- 🌞 **公历节日支持** — 元旦、冬至、清明、母亲节、父亲节、感恩节
 - 🤖 **DeepSeek AI 生成祝福** — 调用 DeepSeek API，生成自然温馨的 36 字以内祝福语
-- 📲 **手机通知推送** — 支持 Termux 系统通知 / Bark (iOS) / ntfy / 控制台
+- 📲 **多渠道通知推送** — 支持微信（PushPlus）/ Termux 系统通知 / Bark (iOS) / ntfy / 控制台
 - ⏰ **提前提醒** — 可配置提前 N 天提醒，节日当天从容发祝福
 - 📋 **节日日历** — `--list` 查看今年所有节日日期
 - 🔧 **灵活配置** — JSON 配置文件，自定义节日列表、称谓、提醒方式
@@ -30,9 +31,9 @@
 ### 2. 安装（Android + Termux 推荐）
 
 ```bash
-# 在 Termux 中：
-cd ~/storage/downloads  # 或你把 lunar_blessing 放的位置
-cd lunar_blessing
+# 克隆仓库并在 Termux 中安装：
+git clone https://github.com/john-zhujia/lunar-blessing.git
+cd lunar-blessing
 chmod +x setup.sh
 ./setup.sh
 ```
@@ -102,7 +103,7 @@ python lunar_reminder.py --test
 | `notification_method` | 通知方式：`console`/`wechat`/`termux`/`bark`/`ntfy` | `"console"` |
 | `notification_uri` | wechat: PushPlus token / bark: 地址 / ntfy: topic | `""` |
 | `lunar_festivals` | 自定义农历节日列表 | 见默认值 |
-| `solar_festivals` | 自定义公历节日列表 | `["冬至","清明","母亲节","父亲节"]` |
+| `solar_festivals` | 自定义公历节日列表 | `["元旦","冬至","清明","母亲节","父亲节","感恩节"]` |
 | `blessing_max_chars` | 祝福语最大字数 | `36` |
 | `extra_prompt` | 额外的 prompt 要求 | `""` |
 
@@ -278,6 +279,21 @@ A: 检查：
 
 **Q: 能不能直接发微信？**
 A: 已经支持！设置 `notification_method: "wechat"`，在 `notification_uri` 填入 PushPlus Token（pushplus.plus 免费获取），祝福语会直接推送到你的微信。
+
+---
+
+## 运行单元测试
+
+```bash
+pip install -r requirements.txt
+python3 -m unittest discover -s tests -v
+```
+
+---
+
+## 开源协议
+
+本项目基于 [MIT License](LICENSE) 开源。
 
 ---
 
