@@ -1,4 +1,4 @@
-# 农历节日祝福提醒系统 (Lunar Blessing)
+# 农历节日祝福提醒系统 (lunar-festival-ai-reminder)
 
 > 让你再也不会因为忘记节日祝福而被爸妈骂 🙏  
 > Automated Chinese lunar & solar festival blessing generator and reminder powered by DeepSeek AI, supporting GitHub Actions, WeChat (PushPlus), Termux, Bark, and ntfy.
@@ -32,8 +32,8 @@
 
 ```bash
 # 克隆仓库并在 Termux 中安装：
-git clone https://github.com/john-zhujia/lunar-blessing.git
-cd lunar-blessing
+git clone https://github.com/john-zhujia/lunar-festival-ai-reminder.git
+cd lunar-festival-ai-reminder
 chmod +x setup.sh
 ./setup.sh
 ```
